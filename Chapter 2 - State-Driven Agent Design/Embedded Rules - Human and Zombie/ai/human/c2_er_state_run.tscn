@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://biiiisx51qlbo"]
+
+[ext_resource type="Script" uid="uid://vs1lno4imm5l" path="res://Chapter 2 - State-Driven Agent Design/Embedded Rules - Human and Zombie/ai/human/c2_er_state_run.gd" id="1_jefbg"]
+
+[node name="StateRun" type="Node"]
+script = ExtResource("1_jefbg")

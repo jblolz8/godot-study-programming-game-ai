@@ -1,0 +1,64 @@
+[gd_scene load_steps=10 format=3 uid="uid://dw454os5nni18"]
+
+[ext_resource type="Script" uid="uid://c4vtn0k50fjqk" path="res://Chapter 2 - State-Driven Agent Design/Embedded Rules - Human and Zombie/characters/c2_er_zombie.gd" id="1_drpbm"]
+[ext_resource type="Texture2D" uid="uid://b4j37mf82yfx4" path="res://Chapter 2 - State-Driven Agent Design/Embedded Rules - Human and Zombie/assets/Zombie_Chase-1.png" id="1_sy2fv"]
+[ext_resource type="Texture2D" uid="uid://x1k3m3ou3l4f" path="res://Chapter 2 - State-Driven Agent Design/Embedded Rules - Human and Zombie/assets/Zombie_Chase-2.png" id="2_4yxv3"]
+[ext_resource type="Texture2D" uid="uid://ybni7p1h2tp4" path="res://Chapter 2 - State-Driven Agent Design/Embedded Rules - Human and Zombie/assets/Zombie_Wander-1.png" id="3_ium1k"]
+[ext_resource type="Texture2D" uid="uid://bgycotnxql5sg" path="res://Chapter 2 - State-Driven Agent Design/Embedded Rules - Human and Zombie/assets/Zombie_Wander-2.png" id="4_npvn4"]
+[ext_resource type="PackedScene" uid="uid://bvijjsr3m0ntu" path="res://Chapter 2 - State-Driven Agent Design/Embedded Rules - Human and Zombie/managers/c2_er_state_machine.tscn" id="6_hbh3e"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_subgo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_sy2fv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_4yxv3")
+}],
+"loop": true,
+"name": &"chase",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_ium1k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_npvn4")
+}],
+"loop": true,
+"name": &"wander",
+"speed": 2.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sy2fv"]
+radius = 8.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_npvn4"]
+radius = 128.0
+
+[node name="Zombie" type="CharacterBody2D" groups=["zombie"]]
+script = ExtResource("1_drpbm")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_subgo")
+animation = &"chase"
+autoplay = "wander"
+frame_progress = 0.56523
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_sy2fv")
+
+[node name="StateMachine" parent="." instance=ExtResource("6_hbh3e")]
+
+[node name="AreaView" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaView"]
+shape = SubResource("CircleShape2D_npvn4")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+
+[connection signal="body_entered" from="AreaView" to="." method="_on_area_view_body_entered"]
+[connection signal="body_exited" from="AreaView" to="." method="_on_area_view_body_exited"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

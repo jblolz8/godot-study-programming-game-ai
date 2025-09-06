@@ -1,0 +1,92 @@
+[gd_scene load_steps=4 format=3 uid="uid://ctv7fvwvpb1sf"]
+
+[ext_resource type="PackedScene" uid="uid://dw454os5nni18" path="res://Chapter 2 - State-Driven Agent Design/Embedded Rules - Human and Zombie/characters/c2_er_zombie.tscn" id="1_646sm"]
+[ext_resource type="Script" uid="uid://wtuui0tvqtui" path="res://Chapter 2 - State-Driven Agent Design/Embedded Rules - Human and Zombie/scenes/c2_er_zombie_world.gd" id="1_pfxkj"]
+[ext_resource type="PackedScene" uid="uid://cc232km4w5jfh" path="res://Chapter 2 - State-Driven Agent Design/Embedded Rules - Human and Zombie/characters/c2_er_human.tscn" id="2_pfxkj"]
+
+[node name="ZombieWorld" type="Node2D"]
+script = ExtResource("1_pfxkj")
+
+[node name="Zombie" parent="." instance=ExtResource("1_646sm")]
+position = Vector2(577, 274)
+
+[node name="Human" parent="." instance=ExtResource("2_pfxkj")]
+position = Vector2(392, 321)
+
+[node name="Zombie2" parent="." instance=ExtResource("1_646sm")]
+position = Vector2(465, 497)
+
+[node name="Zombie3" parent="." instance=ExtResource("1_646sm")]
+position = Vector2(233, 436)
+
+[node name="Zombie4" parent="." instance=ExtResource("1_646sm")]
+position = Vector2(214, 228)
+
+[node name="Zombie5" parent="." instance=ExtResource("1_646sm")]
+position = Vector2(405, 124)
+
+[node name="Zombie6" parent="." instance=ExtResource("1_646sm")]
+position = Vector2(492, 271)
+
+[node name="Zombie7" parent="." instance=ExtResource("1_646sm")]
+position = Vector2(526, 324)
+
+[node name="Zombie8" parent="." instance=ExtResource("1_646sm")]
+position = Vector2(946, 489)
+
+[node name="Zombie9" parent="." instance=ExtResource("1_646sm")]
+position = Vector2(575, 300)
+
+[node name="Zombie10" parent="." instance=ExtResource("1_646sm")]
+position = Vector2(597, 154)
+
+[node name="Zombie11" parent="." instance=ExtResource("1_646sm")]
+position = Vector2(631, 222)
+
+[node name="Zombie12" parent="." instance=ExtResource("1_646sm")]
+position = Vector2(658, 308)
+
+[node name="Zombie13" parent="." instance=ExtResource("1_646sm")]
+position = Vector2(611, 258)
+
+[node name="Zombie14" parent="." instance=ExtResource("1_646sm")]
+position = Vector2(512, 260)
+
+[node name="Zombie15" parent="." instance=ExtResource("1_646sm")]
+position = Vector2(611, 398)
+
+[node name="Zombie16" parent="." instance=ExtResource("1_646sm")]
+position = Vector2(629, 459)
+
+[node name="Zombie17" parent="." instance=ExtResource("1_646sm")]
+position = Vector2(559, 483)
+
+[node name="Human2" parent="." instance=ExtResource("2_pfxkj")]
+position = Vector2(772, 203)
+
+[node name="Human3" parent="." instance=ExtResource("2_pfxkj")]
+position = Vector2(813, 289)
+
+[node name="Human4" parent="." instance=ExtResource("2_pfxkj")]
+position = Vector2(786, 367)
+
+[node name="Human5" parent="." instance=ExtResource("2_pfxkj")]
+position = Vector2(749, 451)
+
+[node name="Zombie18" parent="." instance=ExtResource("1_646sm")]
+position = Vector2(1064, 215)
+
+[node name="Zombie19" parent="." instance=ExtResource("1_646sm")]
+position = Vector2(1076, 350)
+
+[node name="Zombie20" parent="." instance=ExtResource("1_646sm")]
+position = Vector2(969, 109)
+
+[node name="Zombie21" parent="." instance=ExtResource("1_646sm")]
+position = Vector2(991, 174)
+
+[node name="Zombie22" parent="." instance=ExtResource("1_646sm")]
+position = Vector2(1006, 375)
+
+[node name="Zombie23" parent="." instance=ExtResource("1_646sm")]
+position = Vector2(1082, 516)
